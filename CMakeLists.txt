@@ -1,8 +1,6 @@
 cmake_minimum_required(VERSION 3.18...3.27)
 # Override the project name to "mach" so we can import mach, even though the wheel is called "mach-beamform"
 set(SKBUILD_PROJECT_NAME "mach")
-# Prefer g++ compiler for C++ code
-set(CMAKE_CXX_COMPILER g++)
 project(${SKBUILD_PROJECT_NAME} LANGUAGES CUDA CXX)
 
 # https://github.com/wjakob/nanobind_example/blob/1c2a122/CMakeLists.txt
@@ -106,4 +104,9 @@ target_compile_definitions(_cuda_impl PRIVATE
 )
 
 # install the CUDA module
-install(TARGETS _cuda_impl LIBRARY DESTINATION ${SKBUILD_PROJECT_NAME})
+install(
+  TARGETS _cuda_impl
+  LIBRARY DESTINATION ${SKBUILD_PROJECT_NAME}
+  RUNTIME DESTINATION ${SKBUILD_PROJECT_NAME}
+  ARCHIVE DESTINATION ${SKBUILD_PROJECT_NAME}
+)
