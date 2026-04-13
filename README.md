@@ -39,15 +39,34 @@ Wheel prerequisites:
 
 ### Build from source
 
+Linux:
+
 ```bash
 make compile
 ```
+
+Windows:
+
+```powershell
+pwsh -File .\scripts\windows-dev.ps1 check-system-dep
+pwsh -File .\scripts\windows-dev.ps1 compile
+```
+
 Build prerequisites:
-* Linux
-* `make`
-* `uv >= 0.9.7`
-* `gcc >= 8`
-* `nvcc >= 11.0`
+* Linux:
+  * `make`
+  * `uv >= 0.9.7`
+  * `gcc >= 8`
+  * `nvcc >= 11.0`
+* Windows:
+  * PowerShell 7+
+  * Visual Studio 2022 Build Tools with MSVC C++ support
+  * Run from a Visual Studio Developer PowerShell so `cl.exe` is available
+  * `uv >= 0.9.7`
+  * CMake
+  * `nvcc >= 11.0`
+
+The Windows build uses MSVC as the CUDA host compiler. The project no longer hard-pins `g++`, so the same source build path continues to work on Linux while allowing native Windows compilation.
 
 ### Docker Development
 
