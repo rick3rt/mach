@@ -32,13 +32,18 @@ References
 
 # %%
 # .. note::
-#    To run this example, we recommend installing mach with all optional dependencies:
+#    To run this example from a source checkout:
+#
+#    .. code-block:: bash
+#
+#       uv sync --extra examples
+#       uv run --extra examples python .\examples\doppler.py
+#
+#    Or install the published package with:
 #
 #    .. code-block:: bash
 #
 #       pip install mach-beamform[all]
-#
-#    This ensures all dependencies for the examples are available.
 
 # %%
 # Import Required Libraries

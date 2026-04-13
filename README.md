@@ -33,6 +33,12 @@ Or: to include all optional dependencies, including to run the examples:
 pip install mach-beamform[all]
 ```
 
+From a source checkout with `uv`, install the example dependencies explicitly:
+
+```bash
+uv sync --extra examples
+```
+
 Wheel prerequisites:
 * [Linux](https://github.com/pypa/manylinux)
 * CUDA-enabled GPU with driver >= 12.3, [compute-capability >= 7.5](https://developer.nvidia.com/cuda-gpus)
@@ -93,6 +99,12 @@ If you want to build a wheel instead of an editable install, run:
 
 ```powershell
 pwsh -File .\scripts\windows-dev.ps1 wheel
+```
+
+To run an example from a source checkout with `uv`, include the `examples` extra:
+
+```powershell
+uv run --extra examples python .\examples\doppler.py
 ```
 
 ### Docker Development

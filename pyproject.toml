@@ -128,7 +128,7 @@ docs = [
 ]
 
 [tool.uv]
-default-groups = "all"
+default-groups = ["dev"]
 
 [tool.deptry]
 known_first_party = [

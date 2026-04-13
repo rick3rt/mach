@@ -18,11 +18,16 @@ Dependencies
 
 **Recommended Installation:**
 
-To run all examples without dependency issues, we recommend installing mach with all optional dependencies::
+To run examples from a source checkout with ``uv``::
+
+    uv sync --extra examples
+    uv run --extra examples python .\examples\doppler.py
+
+Or install the published package with all optional dependencies::
 
     pip install mach-beamform[all]
 
-This includes all visualization, data loading, and example-specific dependencies.
+This includes the visualization, data loading, and example-specific dependencies.
 
 **Additional common dependencies:**
 
