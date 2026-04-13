@@ -64,7 +64,7 @@ switch ($Task) {
     "compile" {
         Assert-SystemDependencies
         Invoke-Uv pip install scikit-build-core nanobind ninja cmake
-        Invoke-Uv sync --group build
+        Invoke-Uv sync --no-default-groups --group build
         Invoke-Uv pip install -ve . --no-build-isolation
     }
     "stubgen" {
