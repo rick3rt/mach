@@ -68,6 +68,33 @@ Build prerequisites:
 
 The Windows build uses MSVC as the CUDA host compiler. The project no longer hard-pins `g++`, so the same source build path continues to work on Linux while allowing native Windows compilation.
 
+#### Compile on Windows
+
+Use a Visual Studio Developer PowerShell, not a regular PowerShell session. `nvcc` needs an MSVC host compiler, and this project expects `cl.exe` to already be available on `PATH`.
+
+1. Install prerequisites:
+   `uv`, CMake, CUDA toolkit, and Visual Studio 2022 Build Tools with C++ support.
+2. Open `x64 Native Tools Command Prompt for VS 2022` or `Developer PowerShell for VS 2022`.
+3. Change into the repository root.
+4. Run:
+
+```powershell
+pwsh -File .\scripts\windows-dev.ps1 check-system-dep
+pwsh -File .\scripts\windows-dev.ps1 compile
+```
+
+The compile step installs only the base package plus the `build` dependency group, then runs:
+
+```powershell
+uv pip install -ve . --no-build-isolation
+```
+
+If you want to build a wheel instead of an editable install, run:
+
+```powershell
+pwsh -File .\scripts\windows-dev.ps1 wheel
+```
+
 ### Docker Development
 
 Compile and test without installing the CUDA *toolkit* using our Docker development environment.
