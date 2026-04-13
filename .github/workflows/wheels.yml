@@ -21,8 +21,20 @@ on:
 
 jobs:
   build_wheels:
-    name: Build linux wheels
-    runs-on: ubuntu-22.04
+    name: Build ${{ matrix.os_name }} wheels
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os_name: linux
+            runner: ubuntu-22.04
+            artifact_name: dist-linux-wheels
+            cibw_archs: x86_64
+          - os_name: windows
+            runner: windows-2022
+            artifact_name: dist-windows-wheels
+            cibw_archs: AMD64
 
     steps:
     - name: Check out repository
@@ -40,24 +52,58 @@ jobs:
         nvcc --version
 
     - uses: pypa/cibuildwheel@v2.23
+      env:
+        CIBW_ARCHS: ${{ matrix.cibw_archs }}
 
     - name: Verify clean directory
       run: git diff --exit-code
-      shell: bash
 
     - name: Upload wheels
       uses: actions/upload-artifact@v4
       with:
         path: wheelhouse/*.whl
-        name: dist-linux-wheels
+        name: ${{ matrix.artifact_name }}
 
   test_wheels:
-    name: Test wheel import
+    name: Test wheel import (${{ matrix.os_name }}, Python ${{ matrix.python-version }})
     needs: [build_wheels]
-    runs-on: ubuntu-22.04
+    runs-on: ${{ matrix.runner }}
     strategy:
+      fail-fast: false
       matrix:
-        python-version: ["3.10", "3.11", "3.12", "3.13"]
+        include:
+          - os_name: linux
+            runner: ubuntu-22.04
+            artifact_name: dist-linux-wheels
+            python-version: "3.10"
+          - os_name: linux
+            runner: ubuntu-22.04
+            artifact_name: dist-linux-wheels
+            python-version: "3.11"
+          - os_name: linux
+            runner: ubuntu-22.04
+            artifact_name: dist-linux-wheels
+            python-version: "3.12"
+          - os_name: linux
+            runner: ubuntu-22.04
+            artifact_name: dist-linux-wheels
+            python-version: "3.13"
+          - os_name: windows
+            runner: windows-2022
+            artifact_name: dist-windows-wheels
+            python-version: "3.10"
+          - os_name: windows
+            runner: windows-2022
+            artifact_name: dist-windows-wheels
+            python-version: "3.11"
+          - os_name: windows
+            runner: windows-2022
+            artifact_name: dist-windows-wheels
+            python-version: "3.12"
+          - os_name: windows
+            runner: windows-2022
+            artifact_name: dist-windows-wheels
+            python-version: "3.13"
 
     steps:
     - name: Set up Python
@@ -68,13 +114,14 @@ jobs:
     - name: Download wheels
       uses: actions/download-artifact@v4
       with:
-        name: dist-linux-wheels
+        name: ${{ matrix.artifact_name }}
         path: wheelhouse
 
     - name: Install wheel
       run: |
         PYTHON_VERSION_NO_DOT=$(echo "${{ matrix.python-version }}" | tr -d '.')
         pip install wheelhouse/mach_beamform-*-cp${PYTHON_VERSION_NO_DOT}-*.whl
+      shell: bash
 
     - name: Test import mach
       run: python -c 'import mach; print(mach.__version__)'

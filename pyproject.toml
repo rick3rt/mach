@@ -229,19 +229,22 @@ testpaths = ["tests"]
 
 [tool.cibuildwheel]
 build = [
-    "cp310-manylinux_x86_64",
-    "cp311-manylinux_x86_64",
-    "cp312-manylinux_x86_64",
-    "cp313-manylinux_x86_64",
+    "cp310-*",
+    "cp311-*",
+    "cp312-*",
+    "cp313-*",
+]
+skip = [
+    "*-musllinux*",
+    "*-win32",
 ]
 # we don't use build-isolation, so we need to install
 # build-requires explicitly.
-# because cibuildwheel uses Docker, we also need to use --system
 before-build = [
-    "uv pip install --system scikit-build-core>=0.10 nanobind>=2.7 ninja"
+    "python -m pip install \"scikit-build-core>=0.10\" \"nanobind>=2.7\" ninja"
 ]
 # Need --no-isolation to find nvcc
-build-frontend = { name = "build[uv]", args = ["--no-isolation"] }
+build-frontend = { name = "build", args = ["--no-isolation"] }
 # Necessary to see build output from the actual compilation
 build-verbosity = 1
 
@@ -250,3 +253,6 @@ build-verbosity = 1
 # gcc version also needs to be compatible with the CUDA version
 # https://stackoverflow.com/a/46380601/8094659
 manylinux-x86_64-image = "sameli/manylinux2014_x86_64_cuda_12.3"
+
+[tool.cibuildwheel.windows]
+archs = ["AMD64"]
